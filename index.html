@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#050506" />
+    <title>星图 · DeepSeek</title>
+    <meta
+      name="description"
+      content="以一片星空记录 DeepSeek 的重大模型发布与功能升级。同源而生，沿时间向外延展。"
+    />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;560;600&family=Noto+Sans+SC:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <svg id="constellation" role="img" aria-label="DeepSeek 发布星图"></svg>
+
+    <div id="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <p class="brand-kicker">Constellation</p>
+          <h1>星图 · DeepSeek</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-search" type="button" class="ghost">
+          <span>搜寻</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button id="btn-origin" type="button" class="ghost">原点</button>
+      </div>
+    </header>
+
+    <p id="chrome-hint" class="hint">拖曳移动星空 · 滚轮靠近 · 轻点一颗星</p>
+
+    <aside id="legend" class="legend" aria-label="分支图例"></aside>
+
+    <div class="timeline-wrap">
+      <div class="timeline-head">
+        <span id="year-now">2023 — 2026</span>
+        <span id="time-label">全部时间</span>
+      </div>
+      <div id="timeline" class="timeline">
+        <div id="time-track" class="time-track">
+          <div id="time-fill" class="time-fill"></div>
+          <div id="time-thumb" class="time-thumb"></div>
+          <div id="time-ticks" class="time-ticks"></div>
+        </div>
+      </div>
+    </div>
+
+    <article id="hover-card" class="hover-card" hidden></article>
+    <div id="sheet-backdrop" class="sheet-backdrop" hidden></div>
+    <section id="detail-sheet" class="detail-sheet" hidden aria-modal="true" role="dialog"></section>
+
+    <div id="search-overlay" class="search-overlay" hidden>
+      <button id="search-dismiss" class="search-dismiss" type="button" aria-label="关闭搜寻"></button>
+      <div class="search-panel">
+        <label class="search-field">
+          <span>搜寻一颗星</span>
+          <input id="search-input" type="search" placeholder="模型、日期、能力…" autocomplete="off" />
+        </label>
+        <div id="search-results" class="search-results"></div>
+      </div>
+    </div>
+
+    <div id="intro" class="intro" role="button" tabindex="0" aria-label="进入星图">
+      <p class="intro-line">Into the unknown</p>
+      <p class="intro-sub">每一次重大发布，都是夜空里的一颗星</p>
+      <p class="intro-cta">轻点继续</p>
+      <button id="skip-intro" type="button">跳过</button>
+    </div>
+
+    <script>
+      window.dismissIntro = function dismissIntro() {
+        var el = document.getElementById("intro");
+        if (!el) return;
+        el.classList.add("is-done");
+        el.hidden = true;
+      };
+      (function () {
+        var el = document.getElementById("intro");
+        function go(ev) {
+          if (ev) ev.preventDefault();
+          window.dismissIntro();
+        }
+        document.getElementById("skip-intro")?.addEventListener("click", go);
+        el?.addEventListener("click", go);
+        el?.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " " || ev.key === "Escape") go(ev);
+        });
+        window.setTimeout(window.dismissIntro, 2200);
+      })();
+    </script>
+    <script src="./js/data.js" defer></script>
+    <script src="./js/layout.js" defer></script>
+    <script src="./js/camera.js" defer></script>
+    <script src="./js/sky.js" defer></script>
+    <script src="./js/constellation.js" defer></script>
+    <script src="./js/ui.js" defer></script>
+    <script src="./js/app.js" defer></script>
+  </body>
+</html>
